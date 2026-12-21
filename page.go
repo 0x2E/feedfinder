@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"io"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -22,7 +21,7 @@ func (f *Finder) tryPageSource(ctx context.Context) ([]Feed, error) {
 		return nil, err
 	}
 	defer resp.Body.Close()
-	content, err := io.ReadAll(resp.Body)
+	content, err := readBody(resp.Body)
 	if err != nil {
 		return nil, err
 	}

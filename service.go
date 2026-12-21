@@ -3,7 +3,6 @@ package feedfinder
 import (
 	"context"
 	"fmt"
-	"io"
 	"net/http"
 	"regexp"
 	"strings"
@@ -185,7 +184,7 @@ func (s Finder) youtubeMatcher(ctx context.Context) ([]Feed, error) {
 		return nil, err
 	}
 	defer resp.Body.Close()
-	content, err := io.ReadAll(resp.Body)
+	content, err := readBody(resp.Body)
 	if err != nil {
 		return nil, err
 	}
