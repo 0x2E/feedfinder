@@ -3,7 +3,6 @@ package feedfinder
 import (
 	"bytes"
 	"context"
-	"io"
 	"net/http"
 	"net/url"
 
@@ -54,7 +53,7 @@ func (f *Finder) parseRSSUrl(ctx context.Context, target string) (Feed, error) {
 	}
 	defer resp.Body.Close()
 
-	content, err := io.ReadAll(resp.Body)
+	content, err := readBody(resp.Body)
 	if err != nil {
 		return Feed{}, err
 	}
